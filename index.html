@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biography - Nazhmi Albee Shiddiq</title>
+</head>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --bg: #1a0a2e;
+  --surface: #0d0820;
+  --card: #12082a;
+  --green: #00ff41;
+  --yellow: #ffe600;
+  --pink: #ff2d9b;
+  --cyan: #00e5ff;
+  --orange: #ff6b00;
+  --text: #e8e8e8;
+  --muted: #888;
+  --border: #2a1a4a;
+  --scanline: rgba(0, 255, 65, 0.03);
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Mono", monospace;
+  overflow-x: hidden;
+  cursor: url(cursor.png), auto;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--scanline) 0px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  background: var(--surface);
+  border-bottom: 2px solid var(--green);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  font-family: "VT323", monospace;
+}
+.nav-brand {
+  font-size: 1.6rem;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px var(--green);
+  
+}
+.nav-brand span {
+  color: var(--pink);
+}
+.nav-links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  
+}
+.nav-links a {
+  font-size: 1rem;
+  color: var(--cyan);
+  text-decoration: none;
+  padding: 0.3rem 1rem;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  letter-spacing: 0.08em;
+  cursor: url(cursor1.png), auto;
+}
+.nav-links a:hover {
+  border-color: var(--cyan);
+  color: var(--bg);
+  background: var(--cyan);
+}
+.nav-time {
+  font-size: 1rem;
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+}
+
+.ticker {
+  background: var(--green);
+  color: var(--bg);
+  font-family: "VT323", monospace;
+  font-size: 1.1rem;
+  padding: 0.3rem 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--surface);
+}
+.ticker-inner {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker 25s linear infinite;
+  letter-spacing: 0.08em;
+}
+@keyframes ticker {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.hero {
+  padding: 4rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.hero-left {
+  opacity: 0;
+  animation: glitch-in 0.5s 0.2s forwards;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--pink);
+  color: #fff;
+  font-family: "VT323", monospace;
+  font-size: 1.1rem;
+  padding: 0.2rem 0.8rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.1em;
+}
+.hero-name {
+  font-family: "VT323", monospace;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1;
+  color: var(--yellow);
+  letter-spacing: 0.05em;
+  text-shadow:
+    3px 3px 0 var(--pink),
+    -1px -1px 0 var(--cyan);
+  margin-bottom: 0.5rem;
+}
+.hero-sub-name {
+  font-family: "VT323", monospace;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 0 var(--pink);
+}
+.hero-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+  border-left: 2px solid var(--green);
+  padding-left: 1rem;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-retro {
+  padding: 0.6rem 1.4rem;
+  font-family: "VT323", monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  border: 2px solid;
+  cursor: url(cursor1.png), auto;
+  text-decoration: none;
+  transition: all 0.15s;
+  display: inline-block;
+}
+.btn-retro:hover {
+  transform: translate(-2px, -2px);
+}
+.btn-g {
+  background: var(--green);
+  color: var(--bg);
+  border-color: var(--green);
+}
+.btn-g:hover {
+  box-shadow: 4px 4px 0 var(--cyan);
+}
+.btn-p {
+  background: transparent;
+  color: var(--pink);
+  border-color: var(--pink);
+}
+.btn-p:hover {
+  background: var(--pink);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+
+.hero-right {
+  opacity: 0;
+  animation: glitch-in 0.5s 0.4s forwards;
+}
+.crt-frame {
+  background: var(--surface);
+  border: 3px solid var(--green);
+  padding: 1.5rem;
+  position: relative;
+}
+.crt-frame::before {
+  content: "CRT-MONITOR";
+  position: absolute;
+  top: -1.2rem;
+  left: 1rem;
+  background: var(--bg);
+  padding: 0 0.5rem;
+  font-family: "VT323", monospace;
+  font-size: 0.9rem;
+  color: var(--green);
+}
+.crt-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+.avatar-crt {
+  width: 100%;
+  background: var(--card);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.avatar-crt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.3) contrast(1.1);
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+.crt-info {
+  margin-top: 1rem;
+  font-family: "VT323", monospace;
+  font-size: 0.95rem;
+}
+.crt-line {
+  color: var(--green);
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.06em;
+}
+.crt-line span {
+  color: var(--yellow);
+}
+
+.section-box {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+.sec-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+.sec-prompt {
+  font-family: "VT323", monospace;
+  font-size: 1.2rem;
+  color: var(--green);
+}
+.sec-title {
+  font-family: "VT323", monospace;
+  font-size: 2rem;
+  color: var(--yellow);
+  letter-spacing: 0.06em;
+}
+.cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 20px;
+  background: var(--green);
+  animation: cur 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+@keyframes cur {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.skills-terminal {
+  background: var(--surface);
+  border: 2px solid var(--green);
+  padding: 1.5rem;
+  font-family: "VT323", monospace;
+}
+.term-header {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.d1 {
+  background: #ff5f57;
+}
+.d2 {
+  background: #ffbd2e;
+}
+.d3 {
+  background: #28c940;
+}
+.term-title {
+  font-size: 0.85rem;
+  color: var(--muted);
+  flex: 1;
+  text-align: center;
+}
+.skill-line {
+  display: grid;
+  grid-template-columns: 200px 1fr 50px;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+.sk-label {
+  font-size: 1rem;
+  color: var(--cyan);
+}
+.sk-bar {
+  height: 12px;
+  background: var(--border);
+  border: 1px solid var(--green);
+  overflow: hidden;
+}
+.sk-fill {
+  height: 100%;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s ease;
+}
+.sk-pct {
+  font-size: 1rem;
+  color: var(--yellow);
+  text-align: right;
+}
+
+.port-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.port-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  padding: 1.2rem;
+  transition: all 0.2s;
+  cursor: url(cursor.png), auto;
+  position: relative;
+}
+.port-card:hover {
+  border-color: var(--green);
+  transform: translate(-3px, -3px);
+}
+.port-card::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  top: 4px;
+  left: 4px;
+  z-index: -1;
+  border: 2px solid;
+}
+.pc1::after {
+  border-color: var(--pink);
+}
+.pc2::after {
+  border-color: var(--cyan);
+}
+.pc3::after {
+  border-color: var(--yellow);
+}
+.pc4::after {
+  border-color: var(--green);
+}
+.pc5::after {
+  border-color: var(--orange);
+}
+.pc6::after {
+  border-color: var(--pink);
+}
+
+.p-cat-badge {
+  display: inline-block;
+  font-family: "VT323", monospace;
+  font-size: 0.9rem;
+  padding: 0.1rem 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid;
+}
+.b-pink {
+  color: var(--pink);
+  border-color: var(--pink);
+}
+.b-cyan {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.b-yellow {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+.b-green {
+  color: var(--green);
+  border-color: var(--green);
+}
+.b-orange {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.p-title {
+  font-family: "VT323", monospace;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.p-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.contact-zone {
+  background: var(--surface);
+  border-top: 3px solid var(--pink);
+  border-bottom: 3px solid var(--cyan);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.contact-title {
+  font-family: "VT323", monospace;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--pink);
+  margin-bottom: 0.5rem;
+}
+.contact-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+.contact-cards {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.c-card {
+  background: var(--card);
+  border: 2px solid var(--green);
+  padding: 1.2rem 1.8rem;
+  min-width: 160px;
+  transition: all 0.2s;
+  cursor: url(cursor1.png), auto;
+}
+
+
+.c-card:hover {
+  border-color: var(--yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+.c-label {
+  font-family: "VT323", monospace;
+  font-size: 0.9rem;
+  color: var(--green);
+  margin-bottom: 0.3rem;
+}
+.c-val {
+  font-size: 0.8rem;
+  color: var(--text);
+
+}
+.press-start {
+  font-family: "VT323", monospace;
+  font-size: 1.4rem;
+  color: var(--green);
+  animation: blink 1s infinite;
+  letter-spacing: 0.1em;
+  margin-top: 1rem;
+}
+
+footer {
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "VT323", monospace;
+}
+.f-left {
+  font-size: 1.1rem;
+  color: var(--green);
+}
+.f-left span {
+  color: var(--pink);
+}
+.f-right {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@keyframes glitch-in {
+  from {
+    opacity: 0;
+    transform: skewX(-5deg) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s,
+    transform 0.6s;
+}
+.reveal.on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  .hero-btns {
+    justify-content: center;
+  }
+  .skill-line {
+    grid-template-columns: 140px 1fr 40px;
+  }
+  .port-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .contact-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  nav {
+    padding: 0.6rem 1rem;
+  }
+  .nav-links {
+    display: none;
+  }
+  footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+</style>
+<body>
+<nav>
+  <div class="nav-brand">MASNZH<span>?</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">[ ABOUT ]</a></li>
+    <li><a href="#skills">[ SKILLS ]</a></li>
+    <li><a href="#pengalaman">[ WORKS ]</a></li>
+    <li><a href="#contact">[ CONTACT ]</a></li>
+  </ul>
+  <div class="nav-time" id="navTime">00:00:00</div>
+</nav>
+
+<div class="ticker">
+  <span class="ticker-inner"
+    >★ NAZHMI ALBEE SHIDDIQ ★ SISWA TKJ ★ SMK MUHAMMADIYAH 1 JAKARTA ★ JARINGAN
+    ★ LINUX ★ WEB DESIGN ★ MIKROTIK ★ HARDWARE ★ SECURITY ★ NAZHMI ALBEE SHIDDIQ
+    ★ SISWA TKJ ★ SMK MUHAMMADIYAH 1 JAKARTA ★</span
+  >
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto" id="about">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">// STUDENT_PROFILE.EXE</div>
+      <h1 class="hero-name">NAZHMI</h1>
+      <h2 class="hero-sub-name">ALBEE SHIDDIQ</h2>
+      <p class="hero-desc">
+        Halo! Nama saya Nazhmi Albee Shiddiq saya siswa dari jurusan Teknik
+        Komputer dan Jaringan (TKJ) di SMK Muhammadiyah 1 Jakarta. Saya memiliki
+        ketertarikan yang dalam di bidang jaringan komputer, sistem operasi
+        Linux, dan keamanan jaringan. Setiap hari adalah kesempatan baru untuk
+        belajar teknologi yang terus berkembang. Saya
+        siap menghadapi dunia industri teknologi informasi dengan bekal skill
+        praktis dan semangat yang tidak pernah padam.
+      </p>
+      <div class="hero-btns">
+        <a href="#pengalaman" class="btn-retro btn-g">[ LIHAT PENGALAMAN ]</a>
+        <a href="#contact" class="btn-retro btn-p">[ KONTAK ]</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="crt-frame">
+        <div class="avatar-crt">
+          <img src="nazhmi.jpeg" alt="Foto Nazhmi" />
+        </div>
+        <div class="crt-info">
+          <div class="crt-line">&gt; NAME: <span>NAZHMI ALBEE S.</span></div>
+          <div class="crt-line">
+            &gt; CLASS: <span>11 TJKT C / SMK MUH. 1 JKT</span>
+          </div>
+          <div class="crt-line">
+            &gt; MOTTO: <span>BELAJAR TANPA BATAS, BERKARYA TANPA HENTI.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="border-top: 1px solid var(--border)"></div>
+
+<div class="section-box" id="skills">
+  <div class="sec-top reveal">
+    <span class="sec-prompt">C:\&gt;</span>
+    <h2 class="sec-title">
+      SKILLS.EXE
+      <div class="cursor-blink"></div>
+    </h2>
+  </div>
+  <div class="skills-terminal reveal">
+    <div class="term-header">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+      <span class="term-title">SKILL_ANALYZER_v2.0 — NAZHMI_SHIDDIQ</span>
+    </div>
+    <div class="skill-line">
+      <span class="sk-label">&gt; JARINGAN/CISCO</span>
+      <div class="sk-bar"><div class="sk-fill" data-w="0.94"></div></div>
+      <span class="sk-pct">94%</span>
+    </div>
+    <div class="skill-line">
+      <span class="sk-label">&gt; HARDWARE</span>
+      <div class="sk-bar"><div class="sk-fill" data-w="0.80"></div></div>
+      <span class="sk-pct">80%</span>
+    </div>
+    <div class="skill-line">
+      <span class="sk-label">&gt; LINUX/SERVER</span>
+      <div class="sk-bar"><div class="sk-fill" data-w="0.77"></div></div>
+      <span class="sk-pct">77%</span>
+    </div>
+    <div class="skill-line">
+      <span class="sk-label">&gt; MIKROTIK</span>
+      <div class="sk-bar"><div class="sk-fill" data-w="0.90"></div></div>
+      <span class="sk-pct">90%</span>
+    </div>
+    <div class="skill-line">
+      <span class="sk-label">&gt; WEB DESIGN</span>
+      <div class="sk-bar"><div class="sk-fill" data-w="0.85"></div></div>
+      <span class="sk-pct">85%</span>
+    </div>
+    <div class="skill-line">
+      <span class="sk-label">&gt; KEAMANAN JRG</span>
+      <div class="sk-bar"><div class="sk-fill" data-w="0.82"></div></div>
+      <span class="sk-pct">82%</span>
+    </div>
+  </div>
+</div>
+
+<div style="border-top: 1px solid var(--border)"></div>
+
+<div class="section-box" id="pengalaman">
+  <div class="sec-top reveal">
+    <span class="sec-prompt">C:\&gt;</span>
+    <h2 class="sec-title">
+      EXPERIENCE.DIR
+      <div class="cursor-blink"></div>
+    </h2>
+  </div>
+  <div class="port-grid reveal">
+    <div class="port-card pc1">
+   
+      <div class="p-cat-badge b-pink">JARINGAN</div>
+      <div class="p-title">Simulasi LAN Sekolah</div>
+      <div class="p-desc">
+        Topologi LAN di Cisco Packet Tracer dengan VLAN & routing antar subnet
+        lengkap.
+      </div>
+    </div>
+    <div class="port-card pc2">
+
+      <div class="p-cat-badge b-cyan">LINUX</div>
+      <div class="p-title">Konfigurasi Web Server</div>
+      <div class="p-desc">
+        Apache di Ubuntu Server + virtual host, DNS lokal, dan pengamanan sistem
+        dasar.
+      </div>
+    </div>
+    <div class="port-card pc3">
+   
+      <div class="p-cat-badge b-yellow">WEB</div>
+      <div class="p-title">Website Profil Sekolah</div>
+      <div class="p-desc">
+        Halaman web responsif dengan HTML5 & CSS3 — tampil sempurna di mobile &
+        desktop.
+      </div>
+    </div>
+    <div class="port-card pc4">
+
+      <div class="p-cat-badge b-green">MIKROTIK</div>
+      <div class="p-title">Manajemen Bandwidth</div>
+      <div class="p-desc">
+        Queue Tree Mikrotik untuk pembagian bandwidth adil di seluruh lab
+        komputer sekolah.
+      </div>
+    </div>
+    <div class="port-card pc5">
+
+      <div class="p-cat-badge b-orange">HARDWARE</div>
+      <div class="p-title">Perakitan PC</div>
+      <div class="p-desc">
+        Rakit komputer dari nol, install dual boot Windows & Linux, troubleshoot
+        hardware.
+      </div>
+    </div>
+    <div class="port-card pc6">
+
+      <div class="p-cat-badge b-pink">SECURITY</div>
+      <div class="p-title">Implementasi Firewall</div>
+      <div class="p-desc">
+        Firewall rules di Mikrotik & Linux untuk proteksi jaringan dari ancaman
+        tidak sah.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-zone" id="contact">
+  <h2 class="contact-title reveal">// CONNECT.EXE</h2>
+  <p class="contact-sub reveal">
+    &gt; Siap untuk ngobrol, kolaborasi, atau diskusi teknologi seru!
+  </p>
+  <div class="contact-cards reveal">
+    <a href="https://wa.me/6285716676167" target="_blank">
+      <div class="c-card">
+        <div class="c-label">&gt; WHATSAPP</div>
+        <div class="c-val">+62 857-1667-6167</div>
+      </div>
+    </a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nazhmi@email.com" target="_blank">
+    <div class="c-card">
+      <div class="c-label">&gt; EMAIL</div>
+      <div class="c-val">albeenazhmi@email.com</div>
+    </div>
+    </a>
+    <a href="https://www.instagram.com/selfmade.nshdq?igsh=aHg1MzlydW82NTdr&utm_source=qr" target="_blank">
+      <div class="c-card">
+        <div class="c-label">&gt; INSTAGRAM</div>
+        <div class="c-val">@selfmade.nshdq</div>
+      </div>
+    </a>
+  </div>
+  <div class="press-start">[ PRESS START TO CONNECT ]</div>
+</div>
+
+<footer>
+  <span class="f-left">USER<span>_</span>INFO &gt; v1.0</span>
+  <span class="f-right"
+    >© 2024 NAZHMI ALBEE SHIDDIQ — TKJ SMK MUH. 1 JAKARTA</span
+  >
+</footer>
+</body>
+<script>
+  function updateTime() {
+  const now = new Date();
+  const t = [now.getHours(), now.getMinutes(), now.getSeconds()]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":");
+  const el = document.getElementById("navTime");
+  if (el) el.textContent = t;
+}
+setInterval(updateTime, 1000);
+updateTime();
+
+const reveals = document.querySelectorAll(".reveal");
+const io = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add("on"), i * 70);
+        io.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.08 },
+);
+reveals.forEach((el) => io.observe(el));
+
+const fills = document.querySelectorAll(".sk-fill");
+const fio = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.style.transform = `scaleX(${e.target.dataset.w})`;
+        fio.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.5 },
+);
+fills.forEach((f) => fio.observe(f));
+
+</script>
+</html>
